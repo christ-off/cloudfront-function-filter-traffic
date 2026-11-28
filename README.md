@@ -444,7 +444,7 @@ Blocked ASNs (all at the user's request):
 
 ### asn-allowed-hosted-software
 `allowedHostedSoftwareRegex` is an allowlist of legitimate *hosted software*: server-side software
-run by third parties (Bingbot, Bravebot, ibou-search, Mastodon, Friendica, Pleroma, Akkoma, Iceshrimp, Misskey, Haathi, LivelapBot, Claude-User, Claude-SearchBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ExaSearchBot, kChatBot, Catodon, Catstodon, Nextcloud Social, DuckDuckBot,
+run by third parties (Bingbot, Bravebot, ibou-search, Mastodon, Friendica, Pleroma, Akkoma, Iceshrimp, Misskey, Haathi, LivelapBot, Claude-User, Claude-SearchBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ExaSearchBot, kChatBot, Snap URL Preview Service, Catodon, Catstodon, Nextcloud Social, DuckDuckBot,
 SummalyBot link previews; ibou-search is the crawler of ibou.com, whose servers are rented and may move, so it is matched by UA, not by ASN; Catodon
 ships two UA forms (`Catodon/<version> ( <instance-url>)` and `Catodon (like Discordbot)`), so it is matched on the bare name token; Nextcloud
 Social is matched on the full name phrase — the bare `nextcloud` would also match the distinct `Nextcloud-Server-Crawler` UA, which is
@@ -469,6 +469,8 @@ without version, like the bot blocklist.
 **ExaSearchBot (`exasearchbot\/`, name token only, added Nov 27, 2026).** Crawler of Exa's AI search index (`Mozilla/5.0 (compatible; ExaSearchBot/1.0; https://crawler.exa.ai/)`), run from cloud hosting in blocklisted ASNs, so without the UA token its page fetches would get `404`. Matched on the name without the version. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
 
 **kChatBot (`kchatbot\/`, name token only, added Nov 27, 2026).** Link-preview fetcher of kChat, Infomaniak's hosted team-chat app (`Mozilla/5.0 (compatible; kChatBot/1.0; https://www.infomaniak.com/kchat)`): when someone posts a link to a page in a chat, the server fetches it to build the preview card. It runs from hosting in blocklisted ASNs, so without the UA token the preview would get `404`. Matched on the name without the version. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
+
+**Snap URL Preview Service (`snap url preview service`, full name phrase, added Nov 28, 2026).** Link-preview fetcher of Snapchat (`Snap URL Preview Service; bot; snapchat; https://developers.snap.com/robots`): when someone shares a link in Snapchat, Snap's servers fetch the page to build the preview. It runs from hosting in blocklisted ASNs, so without the UA token the preview would get `404`. The UA has no slash or version after the name, so it is matched on the full name phrase (the bare `snap` would match far too much). Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
 
 **Bravebot (`bravebot\/`, name token only, added Nov 19, 2026).** Brave Search crawls from
 Hetzner AS24940, which is blocklisted, so without this token every Bravebot page fetch would

@@ -138,6 +138,7 @@ describe("ASN rules", () => {
     "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)",
     "Mozilla/5.0 (compatible; ExaSearchBot/1.0; https://crawler.exa.ai/)",
     "Mozilla/5.0 (compatible; kChatBot/1.0; https://www.infomaniak.com/kchat)",
+    "Snap URL Preview Service; bot; snapchat; https://developers.snap.com/robots",
     "Nextcloud Social 0.24.1",
     // Pleroma sends "Pleroma <version>; <instance-url> <admin-email>[; Bot]", with no slash after the name
     "Pleroma 2.6.3-0-gee6ba27ed-develop; https://social.metadata.moe <pleroma@metadata.moe>; Bot",
