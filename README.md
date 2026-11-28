@@ -404,7 +404,6 @@ Blocked ASNs (all at the user's request):
 | 197540 | netcup GmbH, Vienna AT |
 | 211619 | MAXKO d.o.o. (maxko-hosting.net), Sofia BG |
 | 56655 | Gigahost AS, Sandefjord NO |
-| 14593 | Space Exploration Technologies Corporation (Starlink), Harare ZW — consumer satellite ISP |
 | 18779 | EGIHosting (Electronic Group International), Santa Clara US |
 | 57043 | HOSTKEY B.V., Amsterdam NL — hosting provider (dedicated servers, VPS) |
 | 60404 | Liteserver, Dronten NL — hosting provider (VPS, dedicated servers) |
