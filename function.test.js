@@ -139,6 +139,8 @@ describe("ASN rules", () => {
     "Mozilla/5.0 (compatible; ExaSearchBot/1.0; https://crawler.exa.ai/)",
     "Mozilla/5.0 (compatible; kChatBot/1.0; https://www.infomaniak.com/kchat)",
     "Snap URL Preview Service; bot; snapchat; https://developers.snap.com/robots",
+    "got (https://github.com/sindresorhus/got)",
+    "ureq/3.5.2",
     "Nextcloud Social 0.24.1",
     // Pleroma sends "Pleroma <version>; <instance-url> <admin-email>[; Bot]", with no slash after the name
     "Pleroma 2.6.3-0-gee6ba27ed-develop; https://social.metadata.moe <pleroma@metadata.moe>; Bot",
