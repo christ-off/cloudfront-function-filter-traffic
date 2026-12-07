@@ -142,6 +142,7 @@ describe("ASN rules", () => {
     "got (https://github.com/sindresorhus/got)",
     "ureq/3.5.2",
     "littleFedi (profile link verification)",
+    "Mozilla/5.0 (compatible; bnf.fr_bot; https://www.bnf.fr/fr/capture-de-votre-site-web-par-le-robot-de-la-bnf)",
     "Nextcloud Social 0.24.1",
     // Pleroma sends "Pleroma <version>; <instance-url> <admin-email>[; Bot]", with no slash after the name
     "Pleroma 2.6.3-0-gee6ba27ed-develop; https://social.metadata.moe <pleroma@metadata.moe>; Bot",
