@@ -443,7 +443,7 @@ Blocked ASNs (all at the user's request):
 
 ### asn-allowed-hosted-software
 `allowedHostedSoftwareRegex` is an allowlist of legitimate *hosted software*: server-side software
-run by third parties (Bingbot, Bravebot, ibou-search, Mastodon, Friendica, Pleroma, Akkoma, Iceshrimp, Misskey, Haathi, LivelapBot, Claude-User, Claude-SearchBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ExaSearchBot, kChatBot, Snap URL Preview Service, got, ureq, littleFedi, bnf.fr_bot, Catodon, Catstodon, Nextcloud Social, DuckDuckBot,
+run by third parties (Bingbot, Bravebot, ibou-search, Mastodon, Friendica, Pleroma, Akkoma, Iceshrimp, Misskey, Haathi, LivelapBot, Claude-User, Claude-SearchBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ExaSearchBot, kChatBot, Snap URL Preview Service, got, ureq, littleFedi, bnf.fr_bot, DuckAssistBot, Catodon, Catstodon, Nextcloud Social, DuckDuckBot,
 SummalyBot link previews; ibou-search is the crawler of ibou.com, whose servers are rented and may move, so it is matched by UA, not by ASN; Catodon
 ships two UA forms (`Catodon/<version> ( <instance-url>)` and `Catodon (like Discordbot)`), so it is matched on the bare name token; Nextcloud
 Social is matched on the full name phrase — the bare `nextcloud` would also match the distinct `Nextcloud-Server-Crawler` UA, which is
@@ -478,6 +478,8 @@ without version, like the bot blocklist.
 **littleFedi (`littlefedi`, bare name token, added Dec 4, 2026).** Hosted Fediverse app whose profile link verification fetcher (`littleFedi (profile link verification)`) checks pages linked from user profiles. The UA has a space, not a slash, after the name, so the token has no trailing `\/`. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
 
 **bnf.fr_bot (`bnf\.fr_bot`, bare name token, added Dec 7, 2026).** Web archiving crawler of the Bibliothèque nationale de France (`Mozilla/5.0 (compatible; bnf.fr_bot; https://www.bnf.fr/fr/capture-de-votre-site-web-par-le-robot-de-la-bnf)`), which captures French websites for the national legal deposit. The UA has a semicolon, not a slash, after the name, so the token has no trailing `\/`; the dot is escaped. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
+
+**DuckAssistBot (`duckassistbot\/`, name token only, added Dec 7, 2026).** DuckDuckGo's AI-assist fetcher (`DuckAssistBot/1.2; ( http://duckduckgo.com/duckassistbot.html)`): it fetches a page when a user's DuckAssist answer cites it. Distinct from `duckduckbot\/`, which does not match it. Matched on the name without the version. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
 
 **Bravebot (`bravebot\/`, name token only, added Nov 19, 2026).** Brave Search crawls from
 Hetzner AS24940, which is blocklisted, so without this token every Bravebot page fetch would
