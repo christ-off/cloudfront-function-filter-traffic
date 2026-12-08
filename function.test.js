@@ -53,6 +53,11 @@ describe("cheap checks", () => {
   ])("blocks the bot UA %s", (userAgent) => expectBlocked(makeEvent({ userAgent })));
 
   // rationale: README.md#blocked-bot-regex
+  // The padded UA must not slip past the unanchored Twitterbot/1.0 token, even though facebookexternalhit/ is allowlisted
+  it.each([undefined, "16509", "3215"])("blocks the spoofed facebookexternalhit UA that carries Twitterbot/1.0 (asn %s)", (asn) =>
+    expectBlocked(makeEvent({ asn, userAgent: "  Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_1) AppleWebKit/601.2.4 (KHTML, like Gecko) Version/9.0.1 Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0 " })));
+
+  // rationale: README.md#blocked-bot-regex
   it.each([
     ["Scrapy/2.16.0", "16509"],
     ["FeedFetcher-Google; (+http://www.google.com/feedfetcher.html)", "15169"],
@@ -146,6 +151,7 @@ describe("ASN rules", () => {
     "DuckAssistBot/1.2; ( http://duckduckgo.com/duckassistbot.html)",
     "Engawa/2.0.1 (https://3.5mbps.net)",
     "Firefish/20240630 (https://firefish.lol/)",
+    "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
     "Nextcloud Social 0.24.1",
     // Pleroma sends "Pleroma <version>; <instance-url> <admin-email>[; Bot]", with no slash after the name
     "Pleroma 2.6.3-0-gee6ba27ed-develop; https://social.metadata.moe <pleroma@metadata.moe>; Bot",

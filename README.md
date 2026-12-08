@@ -444,7 +444,7 @@ Blocked ASNs (all at the user's request):
 
 ### asn-allowed-hosted-software
 `allowedHostedSoftwareRegex` is an allowlist of legitimate *hosted software*: server-side software
-run by third parties (Bingbot, Bravebot, ibou-search, Mastodon, Friendica, Pleroma, Akkoma, Iceshrimp, Misskey, Haathi, LivelapBot, Claude-User, Claude-SearchBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ExaSearchBot, kChatBot, Snap URL Preview Service, got, ureq, littleFedi, bnf.fr_bot, DuckAssistBot, Engawa, Firefish, Catodon, Catstodon, Nextcloud Social, DuckDuckBot,
+run by third parties (Bingbot, Bravebot, ibou-search, Mastodon, Friendica, Pleroma, Akkoma, Iceshrimp, Misskey, Haathi, LivelapBot, Claude-User, Claude-SearchBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ExaSearchBot, kChatBot, Snap URL Preview Service, got, ureq, littleFedi, bnf.fr_bot, DuckAssistBot, Engawa, Firefish, facebookexternalhit, Catodon, Catstodon, Nextcloud Social, DuckDuckBot,
 SummalyBot link previews; ibou-search is the crawler of ibou.com, whose servers are rented and may move, so it is matched by UA, not by ASN; Catodon
 ships two UA forms (`Catodon/<version> ( <instance-url>)` and `Catodon (like Discordbot)`), so it is matched on the bare name token; Nextcloud
 Social is matched on the full name phrase — the bare `nextcloud` would also match the distinct `Nextcloud-Server-Crawler` UA, which is
@@ -485,6 +485,8 @@ without version, like the bot blocklist.
 **Engawa (`engawa\/`, name token only, added Dec 7, 2026).** Fediverse client (`Engawa/2.0.1 (https://3.5mbps.net)`) that fetches pages server-side on behalf of its users. Matched on the name without the version. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
 
 **Firefish (`firefish\/`, name token only, added Dec 7, 2026).** Fediverse hosted app (`Firefish/20240630 (https://firefish.lol/)`). Matched on the name without the version. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
+
+**facebookexternalhit (`facebookexternalhit\/`, name token only, added Dec 8, 2026).** Facebook's link preview fetcher, real UA `facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)`, served from Meta's own ASN, which is blocklisted or absent from the KV, hence the UA token. Matched on the name without the version. The spoofed variant `... Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0` is still blocked by the `twitterbot/1.0` entry of [blockedBotRegex](#blocked-bot-regex), which runs before the ASN decision. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
 
 **Bravebot (`bravebot\/`, name token only, added Nov 19, 2026).** Brave Search crawls from
 Hetzner AS24940, which is blocklisted, so without this token every Bravebot page fetch would
