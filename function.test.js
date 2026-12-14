@@ -75,6 +75,14 @@ describe("cheap checks", () => {
     await expectPassed(makeEvent({ uri: "/favicon.ico", asn: "16509", userAgent: "Scrapy/2.16.0" }));
   });
 
+  it("serves /.well-known/tdmrep.json to a blocked bot on a blocklisted ASN, and only that exact path", async () => {
+    // rationale: README.md#tdmrep-always-allowed
+    await expectPassed(makeEvent({ uri: "/.well-known/tdmrep.json", asn: "16509", userAgent: "Scrapy/2.16.0" }));
+    await expectBlocked(makeEvent({ uri: "/evil.com/.well-known/tdmrep.json", asn: "16509", userAgent: "curl/8.0" }));
+    await expectBlocked(makeEvent({ uri: "/.well-known/other.json", asn: "16509", userAgent: "curl/8.0" }));
+    await expectBlocked(makeEvent({ uri: "/.well-known/tdmrep.json", userAgent: null }));
+  });
+
   it("keeps answering a blocked bot with a plain 404 on every other path", async () => {
     await expectBlocked(makeEvent({ uri: "/sitemap.xml", userAgent: "curl/8.0" }));
     await expectBlocked(makeEvent({ uri: "/wp-login.php", userAgent: "curl/8.0" }));

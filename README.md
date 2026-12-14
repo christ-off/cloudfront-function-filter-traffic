@@ -8,8 +8,9 @@ A [CloudFront Function](https://docs.aws.amazon.com/AmazonCloudFront/latest/Deve
 
 ## What the function does
 
-Checks run in this order; the first match wins. `/robots.txt`, `/favicon.ico` and the feed paths are
+Checks run in this order; the first match wins. `/robots.txt`, `/.well-known/tdmrep.json`, `/favicon.ico` and the feed paths are
 always served as-is ([robots-always-allowed](#robots-always-allowed),
+[tdmrep-always-allowed](#tdmrep-always-allowed),
 [favicon-always-served](#favicon-always-served),
 [feed-always-served](#feed-always-served)); a blocked request gets a plain `404`. Reasoning is under
 [Blocking rules — rationale](#blocking-rules--rationale).
@@ -21,6 +22,7 @@ request
  ├─ URI undecodable ───────────────────────────▶ 404  (no usable URI)
  │
  ├─ uriLower === '/robots.txt' ────────────────▶ pass (always served)
+ ├─ uriLower === '/.well-known/tdmrep.json' ───▶ pass (always served)
  ├─ uriLower === '/favicon.ico' ───────────────▶ pass (always served)
  │
  ├─ uriLower is '/feed.xml' or '/rss.xml' ─────▶ pass (always served)
@@ -44,7 +46,7 @@ request
 
 `blocked` is the answer mapping in [blocked-responses](#blocked-responses): a plain `404`. The two
 checks above it answer a plain `404` because they run before the URI is decoded, so there is no
-reliable URI to route. The missing user agent exit also precedes the `robots.txt`, `favicon.ico` and
+reliable URI to route. The missing user agent exit also precedes the `robots.txt`, `tdmrep.json`, `favicon.ico` and
 feed passes on purpose: a client that sends no user agent was not going to read or display any of them.
 
 The ASN decision comes last so that the KeyValueStore is read only for requests that
@@ -285,6 +287,7 @@ Kept, still matched by UA (a reason is given only where one was recorded):
 The order is in [What the function does](#what-the-function-does). Principle: cheapest checks first, the
 ASN decision last because it can cost a KeyValueStore read (2M reads/month free, then $0.03 per million).
 The URI is decoded once, lowercased, for the [robots pass](#robots-always-allowed), the
+[tdmrep pass](#tdmrep-always-allowed), the
 [favicon pass](#favicon-always-served), the [feed pass](#feed-always-served) and every other rule.
 There is no `/backup.zip` allowlist.
 
@@ -298,7 +301,7 @@ origin has already cached reaches the client untouched. The filter only sees req
 function, which is also where scraping of paths like `.env` and `backup.zip` lands.
 
 The two checks that run before URI decoding (no user agent, undecodable URI) answer a plain `404`
-even on the feed paths, on `robots.txt` and on `favicon.ico`: an undecodable URI is not a path worth
+even on the feed paths, on `robots.txt`, on `tdmrep.json` and on `favicon.ico`: an undecodable URI is not a path worth
 trusting, and a client that sends no user agent is not going to read or display any of them.
 
 ### robots-always-allowed
@@ -312,6 +315,17 @@ anyone who reads a dead end as permission. Harvesters listed in
 Matched exactly, not as a suffix: `/evil.com/robots.txt` stays blocked, the same shape the
 redirect-prefix rule rejects. `ads.txt` and `llms.txt` are deliberately not in here: they attract
 the same scanner traffic as every other path, and no honest client is harmed by a `404` on them.
+
+### tdmrep-always-allowed
+Exact match on `/.well-known/tdmrep.json`, after decoding and lowercasing, right after the
+[robots pass](#robots-always-allowed) and ahead of every filter, including the dotfile scan that
+would otherwise answer `404` on any `/.well-known/` path. The file is the W3C TDM Reservation
+Protocol declaration: a public signal, like `robots.txt`, telling text-and-data-mining crawlers what
+the site reserves. Refusing it tells a compliant crawler nothing, and a `404` reads as "no
+reservation", the opposite of what the owner declares. Harvesters ignore it anyway.
+
+Matched exactly, not as a suffix: `/evil.com/.well-known/tdmrep.json` and every other `/.well-known/`
+path stay blocked.
 
 ### favicon-always-served
 Exact match on `/favicon.ico`, after decoding and lowercasing, right after the
@@ -363,7 +377,7 @@ survives a UA change. CloudFront adds `CloudFront-Viewer-ASN` only when an
 origin request policy asks for it (`Viewer-ASN`, attached to the distribution),
 and `blockedAsnRegex` matches the header value exactly (anchored `^(...)$`).
 Blocked ASNs get the usual answer mapping ([blocked-responses](#blocked-responses)): a request from one
-of them gets the plain `404`, except on `/robots.txt`, `/favicon.ico` and the feed paths. The check
+of them gets the plain `404`, except on `/robots.txt`, `/.well-known/tdmrep.json`, `/favicon.ico` and the feed paths. The check
 runs after the
 cheap URI/UA checks and the ASN whitelist, and before the KeyValueStore lookup
 ([filtering-sequence](#filtering-sequence)). If the header is absent (policy not attached) nothing
