@@ -139,7 +139,7 @@ const blockedBotRegex = /baiduspider|twitterbot\/1\.0|python-requests\/|tphotobo
 const blockedAsnRegex = /^(16509|14618|215125|29222|396982|1299|48090|8075|4134|23724|271315|209334|41608|213230|212238|20326|51167|53667|218785|213438|132203|201738|45102|9534|24940|197540|211619|56655|18779|57043|60404|7979|62874|200651|213790|62044|136907|9009|213954|35830|43444|26548|210906|46475|12876|212286|216014|59651|19148|3257|64249|136258|30900|62387|138915|60729|201341|15169|4837|4766|199457|135377|37963|24429|51396|56044|132525|208348|211590|50300)$/;
 
 // rationale: README.md#asn-whitelist
-const asnWhitelistRegex = /^(60653|199064|714)$/;
+const asnWhitelistRegex = /^(60653|199064|714|2027)$/;
 
 // rationale: README.md#asn-allowed-hosted-software
 const allowedHostedSoftwareRegex = /googlebot\/|google-inspectiontool\/|bingbot\/|bravebot\/|ibou-search\/|mastodon\/|friendica|pleroma|akkoma|iceshrimp|duckduckbot\/|summalybot\/|misskey\/|haathi\/|livelapbot\/|claude-user|claude-searchbot\/|oai-searchbot\/|chatgpt-user\/|perplexitybot\/|perplexity-user\/|exasearchbot\/|kchatbot\/|snap url preview service|sindresorhus\/got|ureq\/|catodon|catstodon\/|nextcloud social|feedbin|birchfeed|feeder\.co|newsblur|freshrss|flus\/|kriss feed agent|rss-parser|miniflux|littlefedi|bnf\.fr_bot|duckassistbot\/|engawa\/|firefish\/|facebookexternalhit\/|seznambot\/|youbot\/|sharkey \(like/;

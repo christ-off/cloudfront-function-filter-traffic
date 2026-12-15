@@ -123,7 +123,7 @@ describe("asset rules", () => {
 
 // Steps 6-9: ASN whitelist, hosted software, blocklist, fail open
 describe("ASN rules", () => {
-  it.each(["60653", "199064", "714"])("passes whitelisted AS%s without a KeyValueStore read", async (asn) => {
+  it.each(["60653", "199064", "714", "2027"])("passes whitelisted AS%s without a KeyValueStore read", async (asn) => {
     await expectPassed(makeEvent({ asn }));
     expect(kvsLookups).toEqual([]);
   });

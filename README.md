@@ -74,7 +74,7 @@ Rules behind the order:
 
 - **"pass" before the KV only skips the lookup.** The `.json`/`.js` allowlist
   runs earlier and applies to every request, whitelisted ASN or not.
-- **The ASN whitelist** holds three ASNs: AS60653 (Feedly, used only by Feedly although
+- **The ASN whitelist** holds four ASNs: AS60653 (Feedly, used only by Feedly although
   the KV category is `business`), AS199064 (Qwant) and AS714 (Apple, Applebot). It runs after
   the bad-UA regex, so a blocked bot UA from a whitelisted ASN is still blocked.
 - **The hosted-software UA check sits before the ASN blocklist.** Bingbot comes from AS8075
@@ -364,7 +364,8 @@ than `get` because `get` throws on a missing key and the value is not needed. An
 
 ### asn-whitelist
 ASNs that skip the blocklist and the KV: 60653 (Feedly: used only by Feedly, although the ipverse
-category is `business`), 199064 (Qwant), 714 (Apple).
+category is `business`), 199064 (Qwant), 714 (Apple), 2027 (MilkyWan Association: mostly an ISP, but
+classified as hosting, so it is missing from the KeyValueStore).
 Not whitelisted on purpose: 8075 (Microsoft,
 Bingbot passes by UA) and 15169 (Google, blocklisted; only the web-indexing `Googlebot/`
 UA passes, by the UA token in [asn-allowed-hosted-software](#asn-allowed-hosted-software)).
