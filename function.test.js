@@ -27,7 +27,7 @@ beforeEach(() => {
   kvsLookups = [];
   kvs.exists = async (key) => {
     kvsLookups.push(key);
-    return key === "3215"; // the only ISP in the fake store
+    return key === "5410"; // the only ISP in the fake store
   };
 });
 
@@ -257,8 +257,20 @@ describe("ASN rules", () => {
 // Step 10: KeyValueStore
 describe("KeyValueStore lookup", () => {
   it("passes an ASN found in the store", async () => {
-    await expectPassed(makeEvent({ asn: "3215" }));
-    expect(kvsLookups).toEqual(["3215"]);
+    await expectPassed(makeEvent({ asn: "5410" }));
+    expect(kvsLookups).toEqual(["5410"]);
+  });
+
+  // rationale: README.md#asn-frequent-isp
+  it.each(["12322", "3215"])("passes the frequent ISP %s without a lookup", async (asn) => {
+    await expectPassed(makeEvent({ asn }));
+    expect(kvsLookups).toEqual([]);
+  });
+
+  // rationale: README.md#asn-blocking
+  it.each(["16276", "14061"])("blocks the hosting ASN %s without a lookup", async (asn) => {
+    await expectBlocked(makeEvent({ asn }));
+    expect(kvsLookups).toEqual([]);
   });
 
   it("blocks an ASN missing from the store", () => expectBlocked(makeEvent({ asn: "99999" })));

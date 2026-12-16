@@ -36,6 +36,7 @@ request
  ├─ hosted-software UA (googlebot, bingbot, ─────▶ pass
  │    bravebot, mastodon, feed readers…)
  ├─ ASN in function blocklist ─────────────────▶ blocked
+ ├─ frequent ISP ASN ──────────────────────────▶ pass (no KV lookup)
  ├─ no ASN header ─────────────────────────────▶ pass (fail open)
  │
  └─ KV: exists(asn)?
@@ -94,7 +95,7 @@ Rules behind the order:
 - **The handler is `async`** and the KV must be associated with the function: the deploy
   workflow passes it from the `CLOUDFRONT_KVS_ARN` secret (`KeyValueStoreAssociations`).
 
-**Size.** `function.js` is about 7.4 KB (limit 10 KB). The bad-UA regex (1.6 KB) stays: it saves
+**Size.** `function.js` is about 6.9 KB (limit 10 KB). The bad-UA regex (1.6 KB) stays: it saves
 KV reads and catches scrapers on ISP ASNs that the KV lets through.
 
 ### Feed readers
@@ -371,7 +372,16 @@ Not whitelisted on purpose: 8075 (Microsoft,
 Bingbot passes by UA) and 15169 (Google, blocklisted; only the web-indexing `Googlebot/`
 UA passes, by the UA token in [asn-allowed-hosted-software](#asn-allowed-hosted-software)).
 
+### asn-frequent-isp
+Speed shortcut: 12322 (Free) and 3215 (Orange) are busy ISPs that the KeyValueStore already marks
+`isp`, so they pass without the lookup. Unlike [asn-whitelist](#asn-whitelist) this is not an
+exception to the filter: the outcome is the same as with the KV. It is checked after the blocklist.
+The list is static while the KV is refreshed weekly, so remove an ASN that leaves the `isp` category.
+
 ### asn-blocking
+16276 (OVH) and 14061 (DigitalOcean), both hosting providers, were absent from the KeyValueStore
+already; listing them only saves the lookup. Allowed hosted-software UAs still pass from them.
+
 A scraper with a frozen Chrome 152 UA (`Chrome/152.0.0.0` on `X11; Linux x86_64`) crawls from a rotating pool of AWS
 us-east-1 IPs (one IP per request), so blocking by IP is useless against it. Blocking the network instead covers the whole pool and
 survives a UA change. CloudFront adds `CloudFront-Viewer-ASN` only when an
