@@ -142,7 +142,7 @@ const blockedAsnRegex = /^(16509|14618|215125|29222|396982|1299|48090|8075|4134|
 const asnWhitelistRegex = /^(60653|199064|714|2027)$/;
 
 // rationale: README.md#asn-allowed-hosted-software
-const allowedHostedSoftwareRegex = /googlebot\/|google-inspectiontool\/|bingbot\/|bravebot\/|ibou-search\/|mastodon\/|friendica|pleroma|akkoma|iceshrimp|duckduckbot\/|summalybot\/|misskey\/|haathi\/|livelapbot\/|claude-user|claude-searchbot\/|oai-searchbot\/|chatgpt-user\/|perplexitybot\/|perplexity-user\/|exasearchbot\/|kchatbot\/|snap url preview service|sindresorhus\/got|ureq\/|catodon|catstodon\/|nextcloud social|feedbin|birchfeed|feeder\.co|newsblur|freshrss|flus\/|kriss feed agent|rss-parser|miniflux|littlefedi|bnf\.fr_bot|duckassistbot\/|engawa\/|firefish\/|facebookexternalhit\/|seznambot\/|youbot\/|sharkey \(like/;
+const allowedHostedSoftwareRegex = /googlebot\/|google-inspectiontool\/|bingbot\/|bravebot\/|ibou-search\/|mastodon\/|friendica|pleroma|akkoma|iceshrimp|duckduckbot\/|summalybot\/|misskey\/|haathi\/|livelapbot\/|claude-user|claude-searchbot\/|oai-searchbot\/|chatgpt-user\/|perplexitybot\/|perplexity-user\/|exasearchbot\/|kchatbot\/|snap url preview service|sindresorhus\/got|ureq\/|catodon|catstodon\/|nextcloud social|feedbin|birchfeed|feeder\.co|newsblur|freshrss|flus\/|kriss feed agent|rss-parser|miniflux|littlefedi|bnf\.fr_bot|duckassistbot\/|engawa\/|firefish\/|facebookexternalhit\/|seznambot\/|youbot\/|sharkey \(like|google-read-aloud/;
 
 // rationale: README.md#blocked-responses
 function createNotFoundResponse() {

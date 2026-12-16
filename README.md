@@ -54,20 +54,21 @@ survived every cheap check. The store is filled weekly by
 [`asn-kvs-sync`](../asn-kvs-sync/) with the `isp` and `education_research` ASNs (about 34.4k
 keys): **an ASN missing from the store is blocked**.
 
-**Google: indexing and inspection only.** The blanket Google exclusion was revisited on Nov 21,
+**Google: indexing, inspection and read-aloud only.** The blanket Google exclusion was revisited on Nov 21,
 2026: the blog wants to be indexed by Google search again, but not by Google's image, news, or AI
 crawlers. Only the web-indexing crawler is carved out — `googlebot/` (name token plus slash, no
 version) is in [asn-allowed-hosted-software](#asn-allowed-hosted-software), so a `Googlebot/…` UA
 passes the AS15169 blocklist the way Bingbot passes AS8075. On Nov 22, 2026 the site-inspection
 tool joined the carve-out: `google-inspectiontool/` matches its
 `(compatible; Google-InspectionTool/1.0)` UA
-([asn-allowed-hosted-software](#asn-allowed-hosted-software)). Every other Google agent keeps the
+([asn-allowed-hosted-software](#asn-allowed-hosted-software)). On Dec 16, 2026 the user-triggered
+`Google-Read-Aloud` fetcher was added the same way. Every other Google agent keeps the
 plain `404`: `Google-Images`, `Googlebot-News`, `Google-Extended` (Gemini training),
 `google-cloudvertexbot`, `googleother`, `storebot-google`, `googleimageproxy`, and
 `FeedFetcher-Google` on everything except the feed paths all come from AS15169 (or AS396982),
 which stays on the [ASN blocklist](#asn-blocking), and none of them matches the `googlebot/` or
-`google-inspectiontool/` token. Extending the exception beyond the web index and the inspection
-tool (images, news, AI, …) needs the same revisit. The feed paths remain the one universal
+`google-inspectiontool/` or `google-read-aloud` token. Extending the exception beyond the web index,
+the inspection tool and read-aloud (images, news, AI, …) needs the same revisit. The feed paths remain the one universal
 exception: served to everyone, FeedFetcher included ([feed-always-served](#feed-always-served)).
 
 Rules behind the order:
@@ -387,7 +388,7 @@ Blocked ASNs (all at the user's request):
 
 | ASN | Network |
 |---|---|
-| 15169 | Google LLC — Google's own network (Googlebot, FeedFetcher, Images, News, AI crawlers…); only the web-indexing Googlebot and the site-inspection tool pass, by the `googlebot/` and `google-inspectiontool/` UA tokens ([asn-allowed-hosted-software](#asn-allowed-hosted-software)); everything else stays excluded — see "Google: indexing and inspection only" above |
+| 15169 | Google LLC — Google's own network (Googlebot, FeedFetcher, Images, News, AI crawlers…); only the web-indexing Googlebot, the site-inspection tool and Read Aloud pass, by the `googlebot/`, `google-inspectiontool/` and `google-read-aloud` UA tokens ([asn-allowed-hosted-software](#asn-allowed-hosted-software)); everything else stays excluded — see "Google: indexing, inspection and read-aloud only" above |
 | 16509, 14618 | AMAZON-02, AMAZON-AES |
 | 215125 | Church of Cyberology, NL scraper |
 | 29222 | Infomaniak, CH feed scraper (still gets the feeds, blocked everywhere else) |
@@ -458,7 +459,7 @@ Blocked ASNs (all at the user's request):
 
 ### asn-allowed-hosted-software
 `allowedHostedSoftwareRegex` is an allowlist of legitimate *hosted software*: server-side software
-run by third parties (Bingbot, Bravebot, ibou-search, Mastodon, Friendica, Pleroma, Akkoma, Iceshrimp, Misskey, Haathi, LivelapBot, Claude-User, Claude-SearchBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ExaSearchBot, kChatBot, Snap URL Preview Service, got, ureq, littleFedi, bnf.fr_bot, DuckAssistBot, Engawa, Firefish, facebookexternalhit, SeznamBot, YouBot, Sharkey, Catodon, Catstodon, Nextcloud Social, DuckDuckBot,
+run by third parties (Bingbot, Bravebot, ibou-search, Mastodon, Friendica, Pleroma, Akkoma, Iceshrimp, Misskey, Haathi, LivelapBot, Claude-User, Claude-SearchBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ExaSearchBot, kChatBot, Snap URL Preview Service, got, ureq, littleFedi, bnf.fr_bot, DuckAssistBot, Engawa, Firefish, facebookexternalhit, SeznamBot, YouBot, Sharkey, Google-Read-Aloud, Catodon, Catstodon, Nextcloud Social, DuckDuckBot,
 SummalyBot link previews; ibou-search is the crawler of ibou.com, whose servers are rented and may move, so it is matched by UA, not by ASN; Catodon
 ships two UA forms (`Catodon/<version> ( <instance-url>)` and `Catodon (like Discordbot)`), so it is matched on the bare name token; Nextcloud
 Social is matched on the full name phrase — the bare `nextcloud` would also match the distinct `Nextcloud-Server-Crawler` UA, which is
@@ -507,6 +508,8 @@ without version, like the bot blocklist.
 **YouBot (`youbot\/`, name token only, added Dec 10, 2026).** Crawler of You.com's search index, real UA `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; YouBot/1.0; https://docs.you.com/youbot; env:prod) Chrome/142.0.0.0 Safari/537.36`. Allowed at the user's request even though it crawls from hosting ranges, so it is matched by UA token. Matched on the name without the version. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
 
 **Sharkey (`sharkey \(like`, added Dec 15, 2026).** Fediverse server software whose `Sharkey (like Discordbot)` UA was blocked by [blockedBotRegex](#blocked-bot-regex) until the user asked to allow it. Matched on `sharkey (like`, so a UA that only mentions a sharkey instance is not allowed by this token. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
+
+**Google-Read-Aloud (`google-read-aloud`, bare name token, added Dec 16, 2026).** Google's user-triggered fetcher that reads a page aloud when a user asks for it (`... (compatible; Google-Read-Aloud; https://support.google.com/webmasters/answer/1061943)`). Allowed at the user's request; Google runs from blocklisted AS15169, hence the UA token. The UA has a semicolon, not a slash, after the name, so the token has no trailing `\/`. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
 
 **Bravebot (`bravebot\/`, name token only, added Nov 19, 2026).** Brave Search crawls from
 Hetzner AS24940, which is blocklisted, so without this token every Bravebot page fetch would
