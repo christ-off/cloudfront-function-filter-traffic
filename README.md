@@ -469,7 +469,7 @@ Blocked ASNs (all at the user's request):
 
 ### asn-allowed-hosted-software
 `allowedHostedSoftwareRegex` is an allowlist of legitimate *hosted software*: server-side software
-run by third parties (Bingbot, Bravebot, ibou-search, Mastodon, Friendica, Pleroma, Akkoma, Iceshrimp, Misskey, Haathi, LivelapBot, Claude-User, Claude-SearchBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ExaSearchBot, kChatBot, Snap URL Preview Service, got, ureq, littleFedi, bnf.fr_bot, DuckAssistBot, Engawa, Firefish, facebookexternalhit, SeznamBot, YouBot, Sharkey, Google-Read-Aloud, Catodon, Catstodon, Nextcloud Social, DuckDuckBot,
+run by third parties (Bingbot, Bravebot, ibou-search, Mastodon, Friendica, Pleroma, Akkoma, Iceshrimp, Misskey, Haathi, LivelapBot, Claude-User, Claude-SearchBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ExaSearchBot, kChatBot, Snap URL Preview Service, got, ureq, littleFedi, bnf.fr_bot, DuckAssistBot, Engawa, Firefish, facebookexternalhit, SeznamBot, YouBot, Sharkey, Google-Read-Aloud, PieFed, Catodon, Catstodon, Nextcloud Social, DuckDuckBot,
 SummalyBot link previews; ibou-search is the crawler of ibou.com, whose servers are rented and may move, so it is matched by UA, not by ASN; Catodon
 ships two UA forms (`Catodon/<version> ( <instance-url>)` and `Catodon (like Discordbot)`), so it is matched on the bare name token; Nextcloud
 Social is matched on the full name phrase — the bare `nextcloud` would also match the distinct `Nextcloud-Server-Crawler` UA, which is
@@ -520,6 +520,8 @@ without version, like the bot blocklist.
 **Sharkey (`sharkey \(like`, added Dec 15, 2026).** Fediverse server software whose `Sharkey (like Discordbot)` UA was blocked by [blockedBotRegex](#blocked-bot-regex) until the user asked to allow it. Matched on `sharkey (like`, so a UA that only mentions a sharkey instance is not allowed by this token. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
 
 **Google-Read-Aloud (`google-read-aloud`, bare name token, added Dec 16, 2026).** Google's user-triggered fetcher that reads a page aloud when a user asks for it (`... (compatible; Google-Read-Aloud; https://support.google.com/webmasters/answer/1061943)`). Allowed at the user's request; Google runs from blocklisted AS15169, hence the UA token. The UA has a semicolon, not a slash, after the name, so the token has no trailing `\/`. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
+
+**PieFed (`piefed\/`, name token only, added Dec 17, 2026).** Fediverse link aggregator software (Lemmy-like) whose UA is `PieFed/<version>; <instance-url>`. Allowed at the user's request; matched on the name without the version, like the bot blocklist. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
 
 **Bravebot (`bravebot\/`, name token only, added Nov 19, 2026).** Brave Search crawls from
 Hetzner AS24940, which is blocklisted, so without this token every Bravebot page fetch would
