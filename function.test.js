@@ -83,6 +83,15 @@ describe("cheap checks", () => {
     await expectBlocked(makeEvent({ uri: "/.well-known/tdmrep.json", userAgent: null }));
   });
 
+  it("serves /.well-known/security.txt to a blocked bot on a blocklisted ASN, and only that exact path", async () => {
+    // rationale: README.md#security-txt-always-allowed
+    await expectPassed(makeEvent({ uri: "/.well-known/security.txt", asn: "16509", userAgent: "Scrapy/2.16.0" }));
+    await expectBlocked(makeEvent({ uri: "/evil.com/.well-known/security.txt", asn: "16509", userAgent: "curl/8.0" }));
+    await expectBlocked(makeEvent({ uri: "/security.txt", asn: "16509", userAgent: "curl/8.0" }));
+    await expectBlocked(makeEvent({ uri: "/.well-known/security.txt.sig", asn: "16509", userAgent: "curl/8.0" }));
+    await expectBlocked(makeEvent({ uri: "/.well-known/security.txt", userAgent: null }));
+  });
+
   it("keeps answering a blocked bot with a plain 404 on every other path", async () => {
     await expectBlocked(makeEvent({ uri: "/sitemap.xml", userAgent: "curl/8.0" }));
     await expectBlocked(makeEvent({ uri: "/wp-login.php", userAgent: "curl/8.0" }));
