@@ -141,6 +141,7 @@ describe("ASN rules", () => {
     "Sharkey (like Discordbot)",
     "PieFed/1.9.3; https://hell.cloud",
     "Mozilla/5.0 (compatible; SeekportBot; https://bot.seekport.com)",
+    "PixelFedBot/1.0.0 (Pixelfed/0.16.0-beta.1; https://pixelfed.social)",
     "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36 (compatible; Google-Read-Aloud; https://support.google.com/webmasters/answer/1061943)",
     "Catstodon/4.6.12 cat.1.0.0 (http.rb/5.3.1; https://catcatnya.com/)",
     "Akkoma 3.20.1; https://soc.punktrash.club <ary@punktrash.club>",

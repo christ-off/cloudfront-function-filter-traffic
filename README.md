@@ -469,7 +469,7 @@ Blocked ASNs (all at the user's request):
 
 ### asn-allowed-hosted-software
 `allowedHostedSoftwareRegex` is an allowlist of legitimate *hosted software*: server-side software
-run by third parties (Bingbot, Bravebot, ibou-search, Mastodon, Friendica, Pleroma, Akkoma, Iceshrimp, Misskey, Haathi, LivelapBot, Claude-User, Claude-SearchBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ExaSearchBot, kChatBot, Snap URL Preview Service, got, ureq, littleFedi, bnf.fr_bot, DuckAssistBot, Engawa, Firefish, facebookexternalhit, SeznamBot, YouBot, Sharkey, Google-Read-Aloud, PieFed, SeekportBot, Catodon, Catstodon, Nextcloud Social, DuckDuckBot,
+run by third parties (Bingbot, Bravebot, ibou-search, Mastodon, Friendica, Pleroma, Akkoma, Iceshrimp, Misskey, Haathi, LivelapBot, Claude-User, Claude-SearchBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, ExaSearchBot, kChatBot, Snap URL Preview Service, got, ureq, littleFedi, bnf.fr_bot, DuckAssistBot, Engawa, Firefish, facebookexternalhit, SeznamBot, YouBot, Sharkey, Google-Read-Aloud, PieFed, SeekportBot, PixelFedBot, Catodon, Catstodon, Nextcloud Social, DuckDuckBot,
 SummalyBot link previews; ibou-search is the crawler of ibou.com, whose servers are rented and may move, so it is matched by UA, not by ASN; Catodon
 ships two UA forms (`Catodon/<version> ( <instance-url>)` and `Catodon (like Discordbot)`), so it is matched on the bare name token; Nextcloud
 Social is matched on the full name phrase — the bare `nextcloud` would also match the distinct `Nextcloud-Server-Crawler` UA, which is
@@ -524,6 +524,8 @@ without version, like the bot blocklist.
 **PieFed (`piefed\/`, name token only, added Dec 17, 2026).** Fediverse link aggregator software (Lemmy-like) whose UA is `PieFed/<version>; <instance-url>`. Allowed at the user's request; matched on the name without the version, like the bot blocklist. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
 
 **SeekportBot (`seekportbot`, bare name token, added Dec 17, 2026).** Crawler of Seekport, a search engine (`Mozilla/5.0 (compatible; SeekportBot; https://bot.seekport.com)`). Allowed at the user's request; it crawls from hosting ranges, so it is matched by UA token. The UA has a semicolon, not a slash, after the name and no version, so the token has no trailing `\/`. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
+
+**PixelFedBot (`pixelfedbot\/`, name token only, added Dec 18, 2026).** Fetcher of Pixelfed, the fediverse photo-sharing software, whose UA is `PixelFedBot/<version> (Pixelfed/<version>; <instance-url>)`. Allowed at the user's request; matched on the bot name without the version, like the bot blocklist. Accepted caveat: a scanner spoofing the token from a blocklisted ASN could reach a page.
 
 **Bravebot (`bravebot\/`, name token only, added Nov 19, 2026).** Brave Search crawls from
 Hetzner AS24940, which is blocklisted, so without this token every Bravebot page fetch would
