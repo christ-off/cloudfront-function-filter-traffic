@@ -22,9 +22,10 @@ async function handler(event) {
     const uriLower = uri.trim().toLowerCase();
     const ua = userAgentHeader.value.toLowerCase();
 
-    // rationale: README.md#robots-always-allowed, README.md#tdmrep-always-allowed, README.md#security-txt-always-allowed, README.md#favicon-always-served, README.md#feed-always-served
+    // rationale: README.md#robots-always-allowed, README.md#tdmrep-always-allowed, README.md#security-txt-always-allowed, README.md#human-json-always-allowed, README.md#favicon-always-served, README.md#feed-always-served
     if (uriLower === '/robots.txt' || uriLower === '/.well-known/tdmrep.json' ||
-        uriLower === '/.well-known/security.txt' || uriLower === '/favicon.ico' || feedUriRegex.test(uriLower)) {
+        uriLower === '/.well-known/security.txt' || uriLower === '/favicon.ico' ||
+        uriLower === '/human.json' || feedUriRegex.test(uriLower)) {
         return request;
     }
 

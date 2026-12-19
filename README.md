@@ -8,11 +8,12 @@ A [CloudFront Function](https://docs.aws.amazon.com/AmazonCloudFront/latest/Deve
 
 ## What the function does
 
-Checks run in this order; the first match wins. `/robots.txt`, `/.well-known/tdmrep.json`, `/.well-known/security.txt`, `/favicon.ico` and the feed paths are
+Checks run in this order; the first match wins. `/robots.txt`, `/.well-known/tdmrep.json`, `/.well-known/security.txt`, `/favicon.ico`, `/human.json` and the feed paths are
 always served as-is ([robots-always-allowed](#robots-always-allowed),
 [tdmrep-always-allowed](#tdmrep-always-allowed),
 [security-txt-always-allowed](#security-txt-always-allowed),
 [favicon-always-served](#favicon-always-served),
+[human-json-always-allowed](#human-json-always-allowed),
 [feed-always-served](#feed-always-served)); a blocked request gets a plain `404`. Reasoning is under
 [Blocking rules — rationale](#blocking-rules--rationale).
 
@@ -26,6 +27,7 @@ request
  ├─ uriLower === '/.well-known/tdmrep.json' ───▶ pass (always served)
  ├─ uriLower === '/.well-known/security.txt' ──▶ pass (always served)
  ├─ uriLower === '/favicon.ico' ───────────────▶ pass (always served)
+ ├─ uriLower === '/human.json' ────────────────▶ pass (always served)
  │
  ├─ uriLower is '/feed.xml' or '/rss.xml' ─────▶ pass (always served)
  │
@@ -49,8 +51,8 @@ request
 
 `blocked` is the answer mapping in [blocked-responses](#blocked-responses): a plain `404`. The two
 checks above it answer a plain `404` because they run before the URI is decoded, so there is no
-reliable URI to route. The missing user agent exit also precedes the `robots.txt`, `tdmrep.json`, `security.txt`, `favicon.ico` and
-feed passes on purpose: a client that sends no user agent was not going to read or display any of them.
+reliable URI to route. The missing user agent exit also precedes the `robots.txt`, `tdmrep.json`, `security.txt`, `favicon.ico`,
+`human.json` and feed passes on purpose: a client that sends no user agent was not going to read or display any of them.
 
 The ASN decision comes last so that the KeyValueStore is read only for requests that
 survived every cheap check. The store is filled weekly by
@@ -314,7 +316,7 @@ origin has already cached reaches the client untouched. The filter only sees req
 function, which is also where scraping of paths like `.env` and `backup.zip` lands.
 
 The two checks that run before URI decoding (no user agent, undecodable URI) answer a plain `404`
-even on the feed paths, on `robots.txt`, on `tdmrep.json`, on `security.txt` and on `favicon.ico`: an undecodable URI is not a path worth
+even on the feed paths, on `robots.txt`, on `tdmrep.json`, on `security.txt`, on `favicon.ico` and on `human.json`: an undecodable URI is not a path worth
 trusting, and a client that sends no user agent is not going to read or display any of them.
 
 ### robots-always-allowed
@@ -366,6 +368,14 @@ for does not fetch favicons, and a missing icon gives a scraper nothing to work 
 Matched exactly, not as a suffix: `/evil.com/favicon.ico` stays blocked, the same shape the
 [robots rule](#robots-always-allowed) rejects.
 
+### human-json-always-allowed
+Exact match on `/human.json`, after decoding and lowercasing, ahead of every filter except the two
+pre-decode exits, including the [json allowlist](#json-allowlist). Like `robots.txt` and
+`security.txt`, it is a public signal file meant to be read by automated clients, which often fetch
+from hosting ASNs the blocklist refuses.
+
+Matched exactly, not as a suffix: `/evil.com/human.json` stays blocked.
+
 ### feed-always-served
 `/feed.xml` and `/rss.xml` are passed through untouched, ahead of every other check:
 the user agent allowlist ([blocked-bot-regex](#blocked-bot-regex)), the shape checks, the
@@ -412,7 +422,7 @@ survives a UA change. CloudFront adds `CloudFront-Viewer-ASN` only when an
 origin request policy asks for it (`Viewer-ASN`, attached to the distribution),
 and `blockedAsnRegex` matches the header value exactly (anchored `^(...)$`).
 Blocked ASNs get the usual answer mapping ([blocked-responses](#blocked-responses)): a request from one
-of them gets the plain `404`, except on `/robots.txt`, `/.well-known/tdmrep.json`, `/.well-known/security.txt`, `/favicon.ico` and the feed paths. The check
+of them gets the plain `404`, except on `/robots.txt`, `/.well-known/tdmrep.json`, `/.well-known/security.txt`, `/favicon.ico`, `/human.json` and the feed paths. The check
 runs after the
 cheap URI/UA checks and the ASN whitelist, and before the KeyValueStore lookup
 ([filtering-sequence](#filtering-sequence)). If the header is absent (policy not attached) nothing

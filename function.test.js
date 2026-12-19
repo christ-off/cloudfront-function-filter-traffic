@@ -92,6 +92,14 @@ describe("cheap checks", () => {
     await expectBlocked(makeEvent({ uri: "/.well-known/security.txt", userAgent: null }));
   });
 
+  it("serves /human.json to a blocked bot on a blocklisted ASN, and only that exact path", async () => {
+    // rationale: README.md#human-json-always-allowed
+    await expectPassed(makeEvent({ uri: "/human.json", asn: "16509", userAgent: "Scrapy/2.16.0" }));
+    await expectBlocked(makeEvent({ uri: "/evil.com/human.json", asn: "16509", userAgent: "curl/8.0" }));
+    await expectBlocked(makeEvent({ uri: "/human.json.bak", asn: "16509", userAgent: "curl/8.0" }));
+    await expectBlocked(makeEvent({ uri: "/human.json", userAgent: null }));
+  });
+
   it("keeps answering a blocked bot with a plain 404 on every other path", async () => {
     await expectBlocked(makeEvent({ uri: "/sitemap.xml", userAgent: "curl/8.0" }));
     await expectBlocked(makeEvent({ uri: "/wp-login.php", userAgent: "curl/8.0" }));
@@ -116,7 +124,6 @@ describe("asset rules", () => {
   it("allows the listed json and js files, blocks the others", async () => {
     await expectPassed(makeEvent({ uri: "/about/data/visitors.json" }));
     await expectPassed(makeEvent({ uri: "/pagefind/pagefind.js" }));
-    await expectBlocked(makeEvent({ uri: "/human.json" }));
     await expectBlocked(makeEvent({ uri: "/other.json" }));
     await expectBlocked(makeEvent({ uri: "/other.js" }));
   });
