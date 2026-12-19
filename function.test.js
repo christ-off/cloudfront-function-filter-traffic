@@ -49,7 +49,7 @@ describe("cheap checks", () => {
 
   it.each([
     "python-requests/2.31", "curl/8.0", "Baiduspider/2.0", "Mozilla/5.0 (compatible; Konqueror/3; Linux)",
-    "Emacs/29.1", "CoccocBot-Web/1.0", "TPhotoBot/1.0", "Mozilla/5.0 (compatible; SEOJuice-SearchBot/1.0)",
+    "Emacs/29.1", "CoccocBot-Web/1.0", "TPhotoBot/1.0", "Mozilla/5.0 (compatible; SEOJuice-SearchBot/1.0)", "Mozilla/5.0 (l9scan/2.0.8383e29393e22333e23313; https://leakix.net)",
   ])("blocks the bot UA %s", (userAgent) => expectBlocked(makeEvent({ userAgent })));
 
   // rationale: README.md#blocked-bot-regex

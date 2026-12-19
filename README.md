@@ -267,6 +267,15 @@ trade-off: such a bot spoofing a UA from an ISP ASN, or from a hosting ASN prese
 longer caught by its UA. A bot goes back into the regex only if it is seen from an ASN the filter lets
 through.
 
+**Why a UA match is cheaper than the ASN decision.** `blockedBotRegex` runs before the
+[ASN decision](#asn-blocking) (see [filtering sequence](#filtering-sequence)), and the KeyValueStore
+read happens only inside the ASN decision. A request whose UA matches the regex is answered `404`
+without reaching it, so blocking a known hostile or useless bot by UA lowers the number of KV calls
+(each one costs billable KV reads and added latency) and answers that bot faster. The saving applies
+only to requests that would otherwise have reached the KV: an ASN already decided by the whitelist,
+the blocklist or the frequent-ISP shortcut costs no read either way, and the always-served URIs
+(`/robots.txt`, `security.txt`, favicon, tdmrep, feeds) return before the UA check.
+
 Kept, still matched by UA (a reason is given only where one was recorded):
 
 | Token | Why |
@@ -280,6 +289,7 @@ Kept, still matched by UA (a reason is given only where one was recorded):
 | `emacs/` | Emacs default UA |
 | `konqueror/` | `Mozilla/5.0 (compatible; Konqueror/3; Linux)`: no real visitor sends this UA anymore; only scrapers spoof it |
 | `seojuice-searchbot/` | Ignores `robots.txt` |
+| `l9scan/` | LeakIX scanner (`Mozilla/5.0 (l9scan/2.0.<hex>; https://leakix.net)`); the version suffix changes per request, so only the name token is matched. Blocked at the user's request |
 
 **Deliberately not blocked** (absent from the regex; do not add):
 - `ExaSearchBot`: the user permits Exa to learn from the blog.
