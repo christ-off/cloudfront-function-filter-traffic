@@ -186,6 +186,8 @@ describe("ASN rules", () => {
     "Nextcloud Social 0.24.1",
     "sfFeedReader/0.9",
     "WoxaSearch/1.0 ( https://woxa.com/bot)",
+    "welley/1.0",
+    "welley/1.0 bot",
     // Pleroma sends "Pleroma <version>; <instance-url> <admin-email>[; Bot]", with no slash after the name
     "Pleroma 2.6.3-0-gee6ba27ed-develop; https://social.metadata.moe <pleroma@metadata.moe>; Bot",
   ])("passes hosted software on a blocked ASN: %s", async (userAgent) => {
