@@ -184,6 +184,8 @@ describe("ASN rules", () => {
     "Mozilla/5.0 (compatible; SeznamBot/4.0; +https://o-seznam.cz/napoveda/vyhledavani/en/seznambot-crawler/)",
     "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; YouBot/1.0; https://docs.you.com/youbot; env:prod) Chrome/142.0.0.0 Safari/537.36",
     "Nextcloud Social 0.24.1",
+    "sfFeedReader/0.9",
+    "WoxaSearch/1.0 ( https://woxa.com/bot)",
     // Pleroma sends "Pleroma <version>; <instance-url> <admin-email>[; Bot]", with no slash after the name
     "Pleroma 2.6.3-0-gee6ba27ed-develop; https://social.metadata.moe <pleroma@metadata.moe>; Bot",
   ])("passes hosted software on a blocked ASN: %s", async (userAgent) => {
