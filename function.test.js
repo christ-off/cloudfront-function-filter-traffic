@@ -189,6 +189,7 @@ describe("ASN rules", () => {
     "welley/1.0",
     "welley/1.0 bot",
     "Kult 0.1.0-alpha.94.151-gc0abc0e6; https://skinheads.social <admin@skinheads.social>; Bot",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0 (FlipboardProxy/1.2; http://flipboard.com/browserproxy)",
     // Pleroma sends "Pleroma <version>; <instance-url> <admin-email>[; Bot]", with no slash after the name
     "Pleroma 2.6.3-0-gee6ba27ed-develop; https://social.metadata.moe <pleroma@metadata.moe>; Bot",
   ])("passes hosted software on a blocked ASN: %s", async (userAgent) => {
