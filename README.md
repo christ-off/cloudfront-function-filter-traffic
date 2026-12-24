@@ -292,6 +292,7 @@ Kept, still matched by UA (a reason is given only where one was recorded):
 | `konqueror/` | `Mozilla/5.0 (compatible; Konqueror/3; Linux)`: no real visitor sends this UA anymore; only scrapers spoof it |
 | `seojuice-searchbot/` | Ignores `robots.txt` |
 | `l9scan/` | LeakIX scanner (`Mozilla/5.0 (l9scan/2.0.<hex>; https://leakix.net)`); the version suffix changes per request, so only the name token is matched. Blocked at the user's request |
+| `headlesschrome/` | Headless automation (Puppeteer/Playwright), e.g. `... HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0`; real browsers never report `HeadlessChrome`. Matched on the name token only, without the version. Blocked at the user's request |
 
 **Deliberately not blocked** (absent from the regex; do not add):
 - `ExaSearchBot`: the user permits Exa to learn from the blog.
