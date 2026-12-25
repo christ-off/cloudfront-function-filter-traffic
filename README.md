@@ -454,7 +454,7 @@ Blocked ASNs (all at the user's request):
 | 20326 | TeraSwitch Networks Inc., London GB |
 | 51167 | Contabo GmbH, Lauterbourg FR |
 | 53667 | FranTech Solutions, New York City US |
-| 218785 | TC DATACENTER LIMITED, Warsaw PL |
+| 218785 | TC DATACENTER LIMITED, Hong Kong HK |
 | 213438 | ColocaTel Inc., Utrecht NL |
 | 132203 | Tencent Cloud (Tencent Building, Kejizhongyi Avenue), Singapore SG |
 | 201738 | UFO Technologies Limited, Erith GB |
@@ -501,6 +501,7 @@ Blocked ASNs (all at the user's request):
 | 208348 | DomyNet Sp. z o.o., Poland — ISP, NOT hosting (in the KV as `isp`); added Nov 27, 2026 on request: all traffic seen is scraping through a residential proxy; not verified against a registry in-session |
 | 211590 | Bucklog SARL, France — business network, NOT confirmed hosting (labelled `business`); added Nov 27, 2026 on request; not verified against a registry in-session |
 | 50300 | CustodianDC Limited, UK — hosting provider; re-added Dec 7, 2026 on request: the ASN KV does not classify it as hosting (wrong), so scrapers (Chrome UA, `/acheter_ebooks_sans_drm/`) passed; the explicit block overrides the KV; not verified against a registry in-session |
+| 197170 | TechTies Inc. (TECHTIES-AS), Seychelles — hosting/transit-looking network (only /24 announcements, upstream AS213438 is already blocked; registry gives no customer type), not a consumer ISP as far as seen; added Dec 25, 2026 on request; verified against RIPE only, not confirmed hosting |
 
 ### asn-allowed-hosted-software
 `allowedHostedSoftwareRegex` is an allowlist of legitimate *hosted software*: server-side software
